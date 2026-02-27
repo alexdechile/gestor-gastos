@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Gastos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <h1>Gestor de Gastos</h1>
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Usuario" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Contraseña" required>
+                </div>
+                <button type="submit">Ingresar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-screen" class="screen">
+        <header class="header">
+            <div class="total-box">
+                <span class="total-label">Total Año</span>
+                <span class="total-amount" id="total-year">$0.00</span>
+            </div>
+            <button id="logout-btn" class="logout-btn">Salir</button>
+        </header>
+
+        <main class="main-content">
+            <section class="form-section">
+                <h2>Nuevo Gasto</h2>
+                <form id="gasto-form">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="monto">Monto</label>
+                            <input type="number" id="monto" step="0.01" min="0" placeholder="0.00" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="fecha">Fecha</label>
+                            <input type="date" id="fecha" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="lugar">Lugar</label>
+                            <input type="text" id="lugar" list="lugares-list" placeholder="Escribe o selecciona" required>
+                            <datalist id="lugares-list"></datalist>
+                        </div>
+                        <button type="submit" class="add-btn">Agregar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="controls-section">
+                <div class="sort-controls">
+                    <label>Ordenar por:</label>
+                    <button class="sort-btn active" data-sort="fecha">Fecha</button>
+                    <button class="sort-btn" data-sort="lugar">Lugar</button>
+                </div>
+            </section>
+
+            <section class="gastos-section">
+                <div id="gastos-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
