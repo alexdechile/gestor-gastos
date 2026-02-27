@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = 'http://localhost:7939/api';
 
 let gastos = [];
 let lugares = [];
